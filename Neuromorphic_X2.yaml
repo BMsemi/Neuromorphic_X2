@@ -24,6 +24,10 @@ info:
   technology: sky130
   digital_supply_voltage: 1.8
   analog_supply_voltage: 1.8
+# Integration requirements (see README for the complete per-pin nominal table):
+# VCC_SNEAK: externally driven analog input, 2.0 V nominal; must not float.
+# wb_clk_i: 10 MHz / 100 ns period.
+# wb_rst_i: active high, asserted for at least 3 complete cycles / 300 ns.
 registers:
   - name: X2_DATA
     address: 0x30000004
