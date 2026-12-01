@@ -1,0 +1,20 @@
+{
+  "port": "COM17",
+  "remote_directory": "/home/xilinx/shared_pe_trace_422ed3e8_20261130",
+  "files": {
+    "board_validate.py": "2160d8f1d931cd5532006a7d030f10729af0e16b7825d38ffacc7cc6b11c0e50",
+    "board_trace_validate.py": "d9464b4f46990fef45eaaeb5c1d33b2c8ac4322e78255b13845fc1f7c1ddd23f",
+    "board_clock_10mhz.py": "89bcddda9f93bcbb3628ce12be5c6a9fd8bde84115d25abff30cb7fccf379c08",
+    "software_trace_validation.json": "c62fdc553354d5eec2dc541426553da23cd38887b6a7b1195a074f3fc458ec85",
+    "input/xprogram_xmac.json": "3f06b2cd04c1594fd3f04a7db9312e08e55249c800b23531000df15d39f71c9f",
+    "input/revision.json": "cf7c307573a1549baa0cd6de35f36ecc089f4c4615d107f654207a0fb8071c80"
+  },
+  "bitstream_sha256": "e1e733b05812b126f75dcef859257b6b48d5f5c83f26ee20f4e979b975faa78d",
+  "rtl_hashes": {
+    "l2_accumulator.v": "3b24d01a64210e10b29b4e07a94bb8756758fa42c4671a06bd0f78b04cccd53d",
+    "pe512_axi.v": "be06945f69a891d9b7c3214c35764cb54b577b794c4c6df0026f1496d5e8b248",
+    "pe512_core.v": "d9b643948dac178938990e1e81ff4fbfe0e3b33440e01b2168b8a8a1213220be",
+    "pe512_system.v": "3c2c4378c6fe0d35ed9e0a4235814c46c741be0b1017f1d2ac58f3865542fb27",
+    "shared_fifo32.v": "d7178d028402d9c6e18c2e0951c1893b2be8f615785dfb03e0bfaa07bf86b8c5"
+  }
+}

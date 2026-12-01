@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "nominal_clock_hz": 10000000,
+  "source_rate_hz_linux": 1499850000,
+  "divisor0": 15,
+  "divisor1": 10,
+  "calculated_clock_hz": 9999000.0,
+  "method": "PL0 register dividers and Linux source-rate report; not oscilloscope measurement",
+  "changed_clock": false,
+  "before": {
+    "pl0": 17436416,
+    "iopll": 11520,
+    "cpu": 50331904,
+    "other_pl": [
+      16846592,
+      16846592,
+      16846592
+    ]
+  },
+  "after": {
+    "pl0": 17436416,
+    "iopll": 11520,
+    "cpu": 50331904,
+    "other_pl": [
+      16846592,
+      16846592,
+      16846592
+    ]
+  },
+  "cpu_pll_other_pl_unchanged": true,
+  "linux_summary_leaf_hz": 99990000,
+  "linux_summary_matches_dividers": false,
+  "linux_summary_note": "Linux may cache the old leaf rate after direct divider writes; use the read-back PL0 divisors with the unchanged source rate.",
+  "linux_clk_summary": "                pl0_ref_mux           0        0        0  1499850000          0     0  50000         Y\n                   pl0_ref_div1       0        0        0    99990000          0     0  50000         Y\n                      pl0_ref_div2       0        0        0    99990000          0     0  50000         Y\n                         pl0_ref       0        0        0    99990000          0     0  50000         Y"
+}

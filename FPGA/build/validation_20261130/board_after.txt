@@ -1,0 +1,6 @@
+Linux pynq 5.15.19-xilinx-v2022.1 #1 SMP Mon Apr 11 17:52:14 UTC 2022 aarch64 aarch64 aarch64 GNU/Linux
+                pl0_ref_mux           0        0        0  1499850000          0     0  50000         Y
+                   pl0_ref_div1       0        0        0    99990000          0     0  50000         Y
+                      pl0_ref_div2       0        0        0    99990000          0     0  50000         Y
+                         pl0_ref       0        0        0    99990000          0     0  50000         Y
+

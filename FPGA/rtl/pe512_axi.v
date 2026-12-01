@@ -107,6 +107,11 @@ module pe512_axi (
      16'h38: s_axi_rdata<=32'h53503531;
      16'h3c: s_axi_rdata<=32'h00010000;
      16'h40: s_axi_rdata<=last_response;
+     // Base source revision of this compatible trace-validation build.
+     // Full RTL hashes and bitstream hash are recorded in the deployment manifest.
+     16'h44: s_axi_rdata<=32'h422ed3e8;
+     // Nominal clock requested by the matching PS/block-design configuration.
+     16'h48: s_axi_rdata<=32'd10000000;
      default: begin s_axi_rdata<=0;s_axi_rresp<=2;end
     endcase
    end

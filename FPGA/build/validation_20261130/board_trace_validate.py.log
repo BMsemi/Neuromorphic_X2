@@ -1,0 +1,39 @@
+PASS: 256 / 3140 launches, 8192 ordered responses
+PASS: 512 / 3140 launches, 16384 ordered responses
+PASS: 768 / 3140 launches, 24576 ordered responses
+PASS: 1024 / 3140 launches, 32768 ordered responses
+PASS: 1280 / 3140 launches, 40960 ordered responses
+PASS: 1536 / 3140 launches, 49152 ordered responses
+PASS: 1792 / 3140 launches, 57344 ordered responses
+PASS: 2048 / 3140 launches, 65536 ordered responses
+PASS: 2304 / 3140 launches, 73728 ordered responses
+PASS: 2560 / 3140 launches, 81920 ordered responses
+PASS: 2816 / 3140 launches, 90112 ordered responses
+PASS: 3072 / 3140 launches, 98304 ordered responses
+PHYSICAL_FULL_TRACE_PASSED
+{
+  "status": "PASS",
+  "hardware_revision": "0x422ed3e8",
+  "events_processed": 6286,
+  "compute_launches": 3140,
+  "response_words": 100480,
+  "raw_word_mismatches": 0,
+  "final_scores": [
+    50,
+    33,
+    46,
+    31,
+    50,
+    53,
+    52,
+    32,
+    46,
+    44
+  ],
+  "prediction": 5,
+  "context_switches": 13,
+  "configuration_restore_words": 33,
+  "weight_restore_words": 73728,
+  "threshold_check": "NOT INDEPENDENTLY VERIFIED: trained model absent; FC1 inputs replayed from trace"
+}
+

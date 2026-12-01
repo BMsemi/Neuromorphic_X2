@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 module tb_pe512_axi;
- reg clk=0; always #5 clk=~clk;
+ reg clk=0; always #50 clk=~clk; // 10 MHz, matching this deployment
  reg rstn=0;
  reg [15:0] awaddr=0,araddr=0;
  reg [31:0] wdata=0;
@@ -46,6 +46,8 @@ module tb_pe512_axi;
  initial begin
   repeat(4) @(negedge clk);rstn=1;
   read_reg(56,value,0);if(value!==32'h53503531) $fatal(1,"magic");
+  read_reg(68,value,0);if(value!==32'h422ed3e8) $fatal(1,"build revision");
+  read_reg(72,value,0);if(value!==32'd10000000) $fatal(1,"nominal clock");
   write_reg(32,99,0,15,0);read_reg(32,value,0);if(value!=99) $fatal;
   write_reg(32,123,1,15,0);read_reg(32,value,0);if(value!=123) $fatal;
   write_reg(32,7,0,1,2);read_reg(32,value,0);if(value!=123) $fatal(1,"partial write changed register");

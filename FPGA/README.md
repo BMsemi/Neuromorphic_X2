@@ -79,14 +79,6 @@ Within each group: add partial vectors. Across all 16 groups: concatenate.
 Host on PS -> Command FIFO -> Tiled 512x512 PE compute -> Response FIFO -> L2 buffer
 ```
 
-| Component | Capacity / role | Location |
-| --- | --- | --- |
-| Host on PS | Host software; binary packets | PS |
-| Command FIFO | 32 x 32-bit; shared | Inside 512x512 PE, in PL |
-| Tiled 512x512 PE compute | 32x32 per launch | Inside PE, in PL |
-| Response FIFO | 32 x 32-bit; shared | Inside 512x512 PE, in PL |
-| L2 buffer | 512 x UINT32; output sums | Outside PE, in PL |
-
 AXI-Lite provides L2 result readback to the host.
 
 **Command FIFO + tiled compute + response FIFO belong to the PE. L2 is outside the PE.**
@@ -113,6 +105,12 @@ L2[32 * j + c] <- L2[32 * j + c] + partial_count
 **Launch gate:** all 32 responses must be consumed before the next tile executes.
 
 Commands may queue early; compute waits and preserves unread results.
+
+## 8. Capture full XPROGRAM/XMAC execution trace
+
+1.xprogram_xmac.json file has the complete command sequence with input and raw output vector with weights.
+2.example_prediction.npz is the model file which is image no 5 with size 28*28 as per the Mnist example.
+3.Clock used is 10MHz hence all the validation files are attached in the build folder.
 
 ---
 
