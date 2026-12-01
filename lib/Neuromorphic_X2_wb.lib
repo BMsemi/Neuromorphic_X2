@@ -264,6 +264,13 @@ pin (Vcc_read) {
   capacitance : 0.01;
 }
 
+/* Externally driven analog input: nominal 2.0 V; must not float.
+ * Interface declaration only. No characterized capacitance or digital
+ * timing arcs are supplied for this bias pin. */
+pin (VCC_SNEAK) {
+  direction : input;
+}
+
 pin (ScanInDL) {
   direction : input;
   capacitance : 0.01;
