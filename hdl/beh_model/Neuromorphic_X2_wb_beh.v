@@ -8,6 +8,10 @@
 // previous X2 behavioral model:
 //
 //   * Fixed/default Wishbone data register address is 32'h3000_0004.
+//   * Integration clock: wb_clk_i = 10 MHz (100 ns period).
+//   * Hold active-high wb_rst_i for at least 3 complete clock cycles (300 ns).
+//     Clock frequency and reset pulse width are requirements on the testbench
+//     or external controller; this functional model does not enforce them.
 //   * The first three accepted writes after reset are configuration words.
 //   * There is no runtime configuration-restart packet in the V2 RTL.
 //   * Command format after configuration:
@@ -869,7 +873,11 @@ module Neuromorphic_X2_wb #(
   input  wire         Iref,
   input  wire         Vbias,
   input  wire         Vcomp,
-  input  wire         Bias_comp2
+  input  wire         Bias_comp2,
+  // Externally driven 2.0 V analog bias input; must not be left floating.
+  // This wire is an interface placeholder, like the other analog inputs:
+  // digital simulation does not represent or validate its voltage.
+  input  wire         VCC_SNEAK
 );
 
   wire         unused_tm;

@@ -53,6 +53,12 @@ DRC, power-integrity analysis or silicon characterization.
 The repository does not include a testbench. Integrators should run their own
 regression using the protocol and expected behavior documented below.
 
+Integration update (30 November 2026): `VCC_SNEAK` is an externally driven
+2.0 V analog input and must not float; the WB clock is 10 MHz; active-high WB
+reset must remain asserted for at least three complete clock cycles. These
+requirements supersede older values or omissions in the bundled PDF/Word
+guides and diagrams.
+
 ## Behavioral-model modules
 
 ### Primary model
@@ -105,6 +111,16 @@ analog pins, power pins and physical scan-chain behavior are not electrically
 modeled. `ScanOutCC` is held at zero. Use the primary model when direct access
 to the abstract decoder-control outputs is required.
 
+The wrapper includes `input wire VCC_SNEAK`, alongside `Vcc_set`, `Vcc_read`
+and the other analog inputs. Connect it by name, for example
+`.VCC_SNEAK(vcc_sneak_bias)`, to the externally supplied 2.0 V bias net in the
+physical integration. It must not be left floating. A Verilog `wire` does not
+encode a voltage: in a digital-only testbench, use a driven placeholder net;
+in an AMS environment, use the simulator's appropriate analog connection.
+Neither a digital logic-high value nor a successful simulation verifies 2.0 V.
+The primary `Neuromorphic_X2_wb_beh` module remains the digital functional core;
+the physical analog pin declarations are on `Neuromorphic_X2_wb`.
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -125,8 +141,8 @@ address, FIFO or result semantics.
 
 | Port | Direction | Width | Description |
 |---|---|---:|---|
-| `wb_clk_i` | Input | 1 | Wishbone and behavioral-model clock |
-| `wb_rst_i` | Input | 1 | Active-high reset |
+| `wb_clk_i` | Input | 1 | 10 MHz Wishbone clock; 100 ns period |
+| `wb_rst_i` | Input | 1 | Active-high reset; hold for at least 3 complete clock cycles (300 ns) |
 | `wbs_cyc_i` | Input | 1 | Classic Wishbone cycle qualifier |
 | `wbs_stb_i` | Input | 1 | Transfer request strobe |
 | `wbs_we_i` | Input | 1 | `1` for write, `0` for read |
@@ -171,7 +187,7 @@ electrically drive, measure or validate these voltages.
 | `VDDA2` | INOUT | 1.80 V |
 | `VDDC1` | INOUT | 1.80 V |
 | `VDDC2` / `VCCD2` | INOUT / alias | 1.80 V |
-| `VCC_SNEAK` | INPUT | 1.50 V |
+| `VCC_SNEAK` | INPUT | 2.00 V |
 | `Vcc_read` | INPUT | 0.30 V |
 | `Vcc_set` | INPUT | 3.30 V |
 | `Vcc_wl_read` | INPUT | 0.70 V |
@@ -182,6 +198,12 @@ electrically drive, measure or validate these voltages.
 | `Vbias` | INPUT | 1.60 V |
 | `Vcomp` | INPUT | 0.90 V |
 | `Bias_comp2` | INPUT | 0.60 V |
+
+`VCC_SNEAK` requires an external 2.0 V bias connection and must not be left
+floating. It is an analog input, not a bidirectional digital I/O. Its name is
+consistent in the GDS pin labels, LEF, Liberty interface and behavioral wrapper.
+The Liberty declaration supplies the input direction only; pin capacitance and
+electrical limits for this bias input are not characterized by that declaration.
 
 Where a customer test applies a ±50 mV tolerance, it means the applied value
 is checked relative to the corresponding nominal value in this table:
@@ -268,7 +290,33 @@ discard of the older result stream.
 
 ## Reset and startup
 
-`wb_rst_i` is active high. Reset clears:
+Drive `wb_clk_i` at **10 MHz (100 ns period)**. Hold active-high `wb_rst_i`
+asserted for **at least three complete clock cycles (at least 300 ns)** while
+the clock is running. Keep Wishbone requests inactive during reset.
+
+For digital simulation, the following example provides a 50% duty-cycle clock
+and releases reset on a falling edge after three rising edges and 300 ns have
+elapsed. The falling-edge release avoids a testbench race with rising-edge
+logic; it is not a characterized silicon reset-release timing limit.
+
+```systemverilog
+// In a testbench with `timescale 1ns/1ps:
+logic wb_clk = 1'b0;
+logic wb_reset = 1'b1;
+always #50 wb_clk = ~wb_clk;
+initial begin
+  repeat (3) @(posedge wb_clk);
+  @(negedge wb_clk);
+  wb_reset = 1'b0;
+end
+```
+
+Clock/reset requirements are imposed by the external controller; this
+behavioral model does not reject a shorter reset or enforce the clock period.
+The three-cycle requirement does not establish physical `user_clk`/`user_rst`
+ties, reset recovery/removal margins or power sequencing.
+
+Reset clears:
 
 - Command and result FIFO state
 - All 512×512 digital cell-state bits
@@ -856,7 +904,9 @@ their bus master, reset sequencing, software timeouts and expected workloads.
 ## Integration checklist
 
 - Use SystemVerilog compilation (`-g2012` or equivalent)
-- Assert active-high `wb_rst_i` before configuration
+- Drive `wb_clk_i` at 10 MHz (100 ns period)
+- Hold active-high `wb_rst_i` for at least 3 complete cycles (300 ns) before configuration
+- Connect `VCC_SNEAK` to an external 2.0 V bias; never leave it floating
 - Send exactly three configuration writes after reset
 - Use address `0x3000_0004`, unless `ADDR_MATCH` is intentionally overridden
 - Use `wbs_sel_i=4'b1111`

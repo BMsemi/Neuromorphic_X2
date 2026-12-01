@@ -4911,6 +4911,7 @@ MACRO Neuromorphic_X2_wb
         RECT 1107.355 0 1107.655 2.91 ;
     END
   END wbs_adr_i[14]
+  # External analog bias input: nominal 2.0 V; must not be left floating.
   PIN VCC_SNEAK
     DIRECTION INPUT ;
     USE SIGNAL ;
