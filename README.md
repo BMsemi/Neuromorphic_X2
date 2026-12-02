@@ -174,11 +174,9 @@ verification and do not model analog voltage, current, slew or loading.
 | `o_wl_float`, `o_bl_float`, `o_sl_float` | Abstract floating-line masks |
 | `o_mux_sel` | Abstract mode-dependent mux selection |
 
-## Electrical nominal reference and power/reset behavior
+## Electrical nominal reference and power/reset behavior for Analog Pins
 
 The nominal pin values supplied for customer integration are listed below.
-They are hardware integration references; the behavioral model does not
-electrically drive, measure or validate these voltages.
 
 | Pin | Direction | Nominal |
 |---|---|---:|
@@ -199,11 +197,6 @@ electrically drive, measure or validate these voltages.
 | `Vcomp` | INPUT | 0.90 V |
 | `Bias_comp2` | INPUT | 0.60 V |
 
-`VCC_SNEAK` requires an external 2.0 V bias connection and must not be left
-floating. It is an analog input, not a bidirectional digital I/O. Its name is
-consistent in the GDS pin labels, LEF, Liberty interface and behavioral wrapper.
-The Liberty declaration supplies the input direction only; pin capacitance and
-electrical limits for this bias input are not characterized by that declaration.
 
 Where a customer test applies a ±50 mV tolerance, it means the applied value
 is checked relative to the corresponding nominal value in this table:
@@ -212,20 +205,12 @@ is checked relative to the corresponding nominal value in this table:
 accepted target range = nominal - 0.05 V through nominal + 0.05 V
 ```
 
-This tolerance statement is not a substitute for absolute-maximum, operating,
-ramp-rate or noise specifications. `VSS` is the ground reference and must not
-be interpreted as requiring a negative supply. The authoritative electrical
-limits must come from the released hard-macro electrical/signoff collateral.
+`VSS` is the ground reference and must not
+be interpreted as requiring a negative supply.
+
 
 ### Power sequencing
-
-The current behavioral model has no analog power-state machine. It does not
-enforce a rail order, ramp rate, settling delay or bias-enable sequence, and
-changing a wrapper supply/bias pin has no simulated electrical effect.
-Therefore, a hardware power-up or power-down sequence must not be inferred
-from this model. Use the released silicon integration specification for the
-required ordering and delays; if no such specification has been released,
-power-sequencing requirements remain an open hardware-integration item.
+power up VSS, VDDA1, VDDA2, VDDC1 and VDDC2/ VCCD2 first then follow VCC_SNEAK ,Vcc_read, Vcc_set, Vcc_wl_read, Vcc_wl_set, Vcc_wl_reset, dc_bias, Iref, Vbias, Vcomp, Bias_comp2
 
 ### Reset, power-loss retention and interrupted programming
 
