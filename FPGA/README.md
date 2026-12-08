@@ -106,6 +106,12 @@ L2[32 * j + c] <- L2[32 * j + c] + partial_count
 
 Commands may queue early; compute waits and preserves unread results.
 
+## 8. Capture full XPROGRAM/XMAC execution trace
+
+1.xprogram_xmac.json file has the complete command sequence with input and raw output vector with weights.
+2.example_prediction.npz is the model file which is image no 5 with size 28*28 as per the Mnist example.
+3.Clock used is 10MHz hence all the validation files are attached in the build folder.
+
 ---
 
 Implementation: ZCU106 run report, 23 Nov 2026 | Digital binary RTL  

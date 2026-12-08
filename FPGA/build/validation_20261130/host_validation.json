@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "validation_date": "2026-12-01",
+  "base_commit": "422ed3e8d821ec2e7bd6d1fe76c7d0968a3742a2",
+  "bitstream_sha256": "e1e733b05812b126f75dcef859257b6b48d5f5c83f26ee20f4e979b975faa78d",
+  "hardware_revision": "0x422ed3e8",
+  "clock": {
+    "status": "PASS",
+    "nominal_clock_hz": 10000000,
+    "source_rate_hz_linux": 1499850000,
+    "divisor0": 15,
+    "divisor1": 10,
+    "calculated_clock_hz": 9999000.0,
+    "method": "PL0 register dividers and Linux source-rate report; not oscilloscope measurement",
+    "changed_clock": false,
+    "before": {
+      "pl0": 17436416,
+      "iopll": 11520,
+      "cpu": 50331904,
+      "other_pl": [
+        16846592,
+        16846592,
+        16846592
+      ]
+    },
+    "after": {
+      "pl0": 17436416,
+      "iopll": 11520,
+      "cpu": 50331904,
+      "other_pl": [
+        16846592,
+        16846592,
+        16846592
+      ]
+    },
+    "cpu_pll_other_pl_unchanged": true,
+    "linux_summary_leaf_hz": 99990000,
+    "linux_summary_matches_dividers": false,
+    "linux_summary_note": "Linux may cache the old leaf rate after direct divider writes; use the read-back PL0 divisors with the unchanged source rate.",
+    "linux_clk_summary": "                pl0_ref_mux           0        0        0  1499850000          0     0  50000         Y\n                   pl0_ref_div1       0        0        0    99990000          0     0  50000         Y\n                      pl0_ref_div2       0        0        0    99990000          0     0  50000         Y\n                         pl0_ref       0        0        0    99990000          0     0  50000         Y"
+  },
+  "host_raw_capture_equality": true,
+  "response_words_checked": 100480,
+  "compute_launches": 3140,
+  "raw_word_mismatches": 0,
+  "l2_mismatches": 0,
+  "python_unit_tests": {
+    "status": "PASS",
+    "tests": 36,
+    "command": "python -m unittest discover -s . -p test_binary_mnist.py",
+    "note": "Completed earlier in this validation task; summary recorded from command output."
+  },
+  "rtl_simulations": {
+    "axi": "PASS",
+    "core": "PASS",
+    "nominal_period_ns": 100
+  },
+  "routed_timing": {
+    "period_ns": 100.009,
+    "frequency_mhz": 9.999,
+    "wns_ns": 92.545,
+    "whs_ns": 0.019,
+    "setup_failing_endpoints": 0,
+    "hold_failing_endpoints": 0
+  },
+  "implementation": {
+    "luts": 2578,
+    "registers": 1443,
+    "ramb36": 7,
+    "ramb18": 1,
+    "dsps": 0,
+    "drc_violations": 0
+  },
+  "physical_image_left_loaded": true,
+  "ps_dot_product_fallback": false,
+  "postprocessing": {
+    "trained_model_available": false,
+    "score_offsets": [
+      -1,
+      3,
+      -1,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      -2,
+      -1
+    ],
+    "score_offsets_source": "inferred from saved final scores minus saved FC1 sums; not independently verified",
+    "thresholds": null
+  },
+  "threshold_check": "NOT INDEPENDENTLY VERIFIED: trained model absent; FC1 inputs replayed from trace",
+  "analog_energy_latency_validated": false
+}

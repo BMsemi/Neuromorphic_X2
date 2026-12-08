@@ -1,6 +1,6 @@
 module tb_pe512_system;
     timeunit 1ns; timeprecision 1ps;
-    reg clk=0; always #5 clk=~clk;
+    reg clk=0; always #50 clk=~clk; // 10 MHz
     reg rst=1, cmd_valid=0, prog_valid=0, drain_enable=0, l2_clear_valid=0;
     reg [31:0] cmd_data=0, prog_data=0;
     reg [12:0] prog_addr=0;

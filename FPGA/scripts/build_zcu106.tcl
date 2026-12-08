@@ -15,7 +15,7 @@ update_compile_order -fileset sources_1
 create_bd_design shared_pe
 create_bd_cell -type ip -vlnv xilinx.com:ip:zynq_ultra_ps_e:* psu
 apply_bd_automation -rule xilinx.com:bd_rule:zynq_ultra_ps_e -config {apply_board_preset "1"} [get_bd_cells psu]
-set_property -dict [list CONFIG.PSU__USE__M_AXI_GP0 {1} CONFIG.PSU__USE__M_AXI_GP1 {0} CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ {100}] [get_bd_cells psu]
+set_property -dict [list CONFIG.PSU__USE__M_AXI_GP0 {1} CONFIG.PSU__USE__M_AXI_GP1 {0} CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ {10}] [get_bd_cells psu]
 create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:* rst_pl
 create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:* ctrl
 set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {1}] [get_bd_cells ctrl]
@@ -56,6 +56,7 @@ foreach kind {max min} {
  if {[llength $paths]==0 || [get_property SLACK $paths]<0} {error "Timing failed: $kind"}
 }
 set deploy [file join $root build physical overlay]
+if {[info exists ::env(SHARED_PE_DEPLOY)]} {set deploy $::env(SHARED_PE_DEPLOY)}
 file mkdir $deploy
 file copy -force [file join $build shared_pe.runs impl_1 shared_pe_wrapper.bit] [file join $deploy shared_pe.bit]
 file copy -force [file join $build shared_pe.gen sources_1 bd shared_pe hw_handoff shared_pe.hwh] [file join $deploy shared_pe.hwh]

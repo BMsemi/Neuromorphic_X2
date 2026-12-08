@@ -66,8 +66,9 @@ The stated ±50 mV tolerance is relative to the listed nominal; `VSS` is the
 ground reference. This does not specify absolute-maximum or off-state limits.
 
 For power-up, connect `VSS` and bring up `VDDA1`, `VDDA2`, `VDDC1` and
-`VDDC2`/`VCCD2` first. Then apply `VCC_SNEAK` and the remaining analog
-bias/reference inputs listed above.
+`VDDC2`/`VCCD2` first. Then apply `VCC_SNEAK`, `Vcc_read`, `Vcc_set`,
+`Vcc_wl_read`, `Vcc_wl_set`, `Vcc_wl_reset`, `dc_bias`, `Iref`, `Vbias`,
+`Vcomp`, and `Bias_comp2` in that order.
 
 Per-pin currents, ramp/settling times, power-down sequencing, split-supply
 operation, retention and interrupted-programming limits require separate

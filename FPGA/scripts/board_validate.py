@@ -192,5 +192,65 @@ def main():
     pe.close()
 
 
+def replay_example(path, board=None, clock_hz=None):
+    """Capture the saved run's exact tile after checking its revision hash."""
+    from datetime import datetime, timezone
+    import hashlib
+
+    path = Path(path).resolve()
+    revision = json.loads((path.parent / 'revision.json').read_text(encoding='utf-8'))
+    expected = revision['artifact_sha256'][path.name]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError(f'Example hash mismatch: {path.name}')
+    fixture = json.loads(path.read_text(encoding='utf-8'))
+    pe = PE()
+    report = {"physical_fpga": True, "status": "FAIL",
+              "created_utc": datetime.now(timezone.utc).isoformat(),
+              "board_operator_verified": board, "clock_hz_operator_verified": clock_hz,
+              "identity_note": "Board and clock are operator supplied, not measured by this script.",
+              "fixture_sha256": expected, "raw_output_u32": []}
+    try:
+        report["magic"] = pe.read(56)
+        report["version"] = pe.read(60)
+        if report["magic"] != 0x53503531 or report["version"] != 0x10000:
+            raise RuntimeError("Incompatible FPGA image; no reset/program issued")
+        pe.reset()
+        pe.write(20, fixture["bulk_program_start_address"])
+        for word in fixture["bulk_program_rows"]:
+            pe.wait(lambda: pe.read(4) & 16, "bulk programming ready")
+            pe.write(24, word)
+        for word in fixture["compute_commands"]:
+            pe.command(word)
+        pe.bank()
+        for _ in range(32):
+            report["raw_output_u32"].append(pe.step())
+        report["raw_output_hex"] = [f"0x{word:08X}" for word in report["raw_output_u32"]]
+        report["decoded_counts"] = [word & 0x3FFF for word in report["raw_output_u32"]]
+        report["counters"] = pe.snapshot()
+        if report["raw_output_u32"] != fixture["raw_output_u32"]:
+            raise RuntimeError("Physical raw output differs from software fixture")
+        if pe.read(12) or pe.read(48) or pe.read(40) != 1 or pe.read(44) != 32:
+            raise RuntimeError("Unexpected PE error/discard/launch/read counters")
+        report["status"] = "PASS"
+    except Exception as exc:
+        report["error"] = str(exc)
+        raise
+    finally:
+        (path.parent / "board_capture.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        pe.close()
+    print(json.dumps(report, indent=2))
+
+
 if __name__ == '__main__':
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--example', type=Path, help='Replay a saved xprogram_xmac.json')
+    parser.add_argument('--board', help='Operator-verified board identity')
+    parser.add_argument('--clock-hz', type=int, help='Operator-verified actual frequency')
+    args = parser.parse_args()
+    if args.clock_hz is not None and args.clock_hz <= 0:
+        parser.error('--clock-hz must be positive')
+    if args.example:
+        replay_example(args.example, args.board, args.clock_hz)
+    else:
+        main()
