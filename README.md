@@ -19,11 +19,20 @@ The Wishbone behavioral model supports SET, RESET, READ and COMPUTE, with
 | [hdl/beh_model/](hdl/beh_model/) | Wishbone behavioral model and Word integration guide |
 | [FPGA/](FPGA/) | Synthesizable digital implementation, tests and reports; see the [FPGA guide](FPGA/README.md) |
 | [gds/](gds/), [lef/](lef/), [lib/](lib/) | Layout, physical abstract and Liberty view |
-| [doc/](doc/) | Pin reference, diagrams and measurement data |
+| [doc/](doc/) | [Pin reference](doc/Pin%20Description.pdf), [interface diagram](doc/symbol.jpg), and measurement data |
 | [Neuromorphic_X2.yaml](Neuromorphic_X2.yaml) | IP metadata and register address |
 
 The protocol below describes `hdl/beh_model/Neuromorphic_X2_wb_beh.v`.
 The FPGA implementation has its own interface and execution flow.
+
+## Physical integration
+
+Use the GEN1 GDS and LEF together. The footprint is **3900 × 3750 µm**
+with origin `(0, 0)` and a full-outline `prBoundary` on GDS layer `235/4`.
+The LEF defines 129 pins, including the met3 `Vcomp` and met4 `VCC_SNEAK`
+landings. Update the floorplan and route against the new LEF when replacing
+an older view. Confirm connectivity and electrical limits with the final
+signoff views.
 
 ## Clock, reset and bias connections
 
