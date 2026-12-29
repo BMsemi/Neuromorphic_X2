@@ -47,6 +47,12 @@ across selected rows and columns.
 4. Read the same register for the automatic readback. In the model, an empty
    FIFO returns `0xA000_0000`. Drain pending results before launching COMPUTE
    because each launch clears unread results.
+5. The WB data packet
+    [31:30]  operation mode
+    [29:21]  global row       0–511
+    [20:12]  global column    0–255; bit 20 must be 0
+    [11:8]   operation controls
+    [7:0]    data / PWM value
 
 ## Physical integration
 
