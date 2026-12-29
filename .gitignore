@@ -16,3 +16,10 @@
 # macOS Finder metadata
 .DS_Store
 **/.DS_Store
+
+# Local Wishbone simulations
+/hdl/beh_model/work/
+/hdl/beh_model/transcript
+/hdl/beh_model/*.vvp
+/hdl/beh_model/*.wlf
+/hdl/beh_model/modelsim.ini
