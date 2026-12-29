@@ -17,7 +17,7 @@ across selected rows and columns.
 
 ## Key features
 
-- A 16 × 16 grid of 32 × 32 1T1R tiles provides 262,144 cells.
+- A 512 × 512 1T1R tiles provides 262,144 cells.
 - One memory-mapped register handles configuration, commands, status and results.
 - The digital model implements SET, RESET, READ and COMPUTE, with separate
   32-word command and result FIFOs.
