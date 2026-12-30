@@ -84,15 +84,13 @@ with the IP provider. **Drive `VCC_SNEAK` externally at 2.00 V. Do not leave it
 floating.** Use these GEN1 requirements where older guides differ.
 
 > [!WARNING]
-> **Confirm `VDDA1` compatibility before power-up.** The Double-Wide wrapper
-> connects `VDDA1` directly to ChipFoundry’s `vdda` rail. The [original GEN1 pin table](https://github.com/BMsemi/Neuromorphic_X2/blob/ef0584ed14407d0f6971defa0ff5fd92004d1a8a/README.md#clock-reset-and-bias-connections)
-> lists 3.00 V. The 3.30 V design target applies only to `VDDA1` and still needs
-> electrical qualification.
+> The Double-Wide wrapper connects `VDDA1` directly to ChipFoundry’s `vdda` rail.
+> **Confirm the 3.30 V target with the IP provider before power-up.**
 
 | Supply or input | Voltage | Connection |
 |---|---:|---|
 | `VSS` | 0.00 V | Ground reference |
-| `VDDA1` | 3.30 V (Double-Wide target) | Analog supply via `vdda`. GEN1 reference 3.00 V. See warning above. |
+| `VDDA1` | 3.30 V (Double-Wide target) | Analog supply via `vdda` |
 | `VDDA2`, `VDDC1`, `VDDC2` | 1.80 V | Supplies |
 | `VCC_SNEAK` | 2.00 V | Analog input |
 | `Vcc_read` | 0.30 V | Analog input |
@@ -111,8 +109,8 @@ floating.** Use these GEN1 requirements where older guides differ.
 Use `VDDC2` in the netlist. Apply the analog inputs in table order, from
 `VCC_SNEAK` through `Bias_comp2`.
 
-The [±50 mV test tolerance](https://github.com/BMsemi/Neuromorphic_X2/blob/ea622b18e625fe5242545a6c2a885a2c442ce04e/README.md#L208-L218) uses the GEN1 nominal voltages relative to `VSS`.
-It does not establish operating limits or qualify the 3.30 V target.
+The ±50 mV test tolerance uses `VSS` as the voltage reference. It does not
+establish operating limits or qualify the 3.30 V target.
 Confirm absolute maximum and off-state limits, per-pin currents,
 ramp and settling times, power-down order, split-supply operation, retention
 and interrupted programming separately with the IP provider.
